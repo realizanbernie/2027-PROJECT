@@ -1,27 +1,35 @@
-# BER Library — Local No-Login Edition
+# BER 2027 Project Hub
 
-A local, browser-based science and technology book discovery catalog. This edition runs without PostgreSQL, Docker, accounts, or login. Book search uses the Open Library public API; optional matching details use Google Books. An internet connection is needed for online search and remote covers.
+Central repository for BER's 2027 projects. The root application is **BER Library**, and completed project source code is organized under `projects/`.
 
-## Run locally
+## Repository layout
 
-Requirements: Node.js 18 or newer. No npm dependencies are required.
+- `public/`, `src/`, `prisma/`, `server-local.cjs` — BER Library application (root project).
+- `projects/ber-personal-portfolio/` — imported full source of the BerEalIzan personal portfolio.
+- `projects/` — directory for additional completed projects.
+
+## BER Library
+
+The root project is a local, browser-based science and technology book discovery catalog. It uses Node.js 18+ and public bibliographic APIs. It does not host book files or provide user accounts.
+
+Run locally:
 
 ```bash
 npm start
 ```
 
-Open `http://127.0.0.1:3000`. To access from another device on the same network, open `http://YOUR-COMPUTER-IP:3000`. The server binds to `0.0.0.0`.
+Open `http://127.0.0.1:3000`.
 
-Optional port override: `PORT=4173 npm start`.
+## Personal portfolio
 
-## Local data and privacy
+The portfolio source is in `projects/ber-personal-portfolio/`. Its standalone instructions are in that directory's README.
 
-Bookmarks, favorites, reading lists, recently opened books, and reading progress are saved in the current browser's local storage. There is no login, registration, account, borrowing, or server-side user database in this edition.
+Portfolio files include the HTML entry point, CSS, JavaScript project catalogue, favicon, social preview image and GitHub Pages workflow configuration.
 
-## Health check
+## Project organization
 
-`http://127.0.0.1:3000/health` returns a small JSON status response.
+Each future completed project should have its own folder under `projects/<project-name>/`, including its source, README, configuration and tests where applicable. Keep project-specific dependencies and run instructions documented separately.
 
-## Notes
+## Important
 
-The catalog discovers bibliographic records; it does not host book files. Availability and access rights are determined by each linked source.
+The original `realizanbernie/ber-personal-portfolio` repository is retained as a backup/source for now. This consolidation does not delete it.
