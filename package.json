@@ -1,0 +1,12 @@
+{
+  "name": "berealizan-library",
+  "version": "2.1.0",
+  "private": true,
+  "description": "BER Library local, no-login discovery catalog",
+  "scripts": {
+    "start": "node server-local.cjs",
+    "start:local": "node server-local.cjs",
+    "check": "node --check server-local.cjs && node --check public/js/app.js && node --check public/js/shelf.js"
+  },
+  "engines": { "node": ">=18" }
+}

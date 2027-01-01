@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_USER: nexus, POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}", POSTGRES_DB: nexus}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [data:/var/lib/postgresql/data]
+volumes: {data: {}}

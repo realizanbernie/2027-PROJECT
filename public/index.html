@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BerV2proto Library System</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><a class="brand" href="#home">BerV2proto Library System</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#explore">Explore Books</a><a href="#categories">Categories</a><a href="#open">Open Access</a><a href="#research">Research</a><a href="#about">About</a><a href="#mine">My Books</a><button id="find" aria-label="Search">Search</button><button id="theme">Theme</button></nav></header>
+<main>
+<section id="home" class="hero"><div><h1>Knowledge Is the Foundation of Innovation.</h1><p>Explore scientific discoveries, engineering knowledge and research resources. Explore. Discover. Understand. Innovate.</p>
+<form id="hero-form" role="search"><input id="hero-q" aria-label="Search the library" placeholder="Search books, authors, subjects, ISBN, or research topics..."><button class="gold">Search</button></form>
+<p><a class="btn" href="#explore">Explore Library</a> <a class="btn" href="#open">Discover Open Access</a></p></div>
+<div class="orbit"><div id="shelf"></div></div></section>
+<section><h2>Featured books</h2><div id="featured" class="grid"></div></section>
+<section id="modern"><h2>Science and technology shelves</h2><div id="shelves" class="chips"></div><div id="curated" class="grid"></div></section>
+<section id="categories"><h2>Categories</h2><div id="cats" class="chips"></div><h3>Recommended reading</h3><div id="recs" class="chips"></div></section>
+<section id="explore"><h2>Book explorer</h2>
+<form id="filters"><input name="q" type="search" placeholder="Title, author, ISBN, keyword" aria-label="Search"><input name="author" placeholder="Author" aria-label="Author"><select name="cat" aria-label="Category"><option value="">All categories</option></select>
+<input name="from" type="number" placeholder="From year" aria-label="From year"><input name="to" type="number" placeholder="To year" aria-label="To year">
+<select name="type" aria-label="Resource type"><option value="">All access types</option><option value="public">Free to read</option><option value="borrowable">Borrowable</option></select>
+<select name="sort" aria-label="Sort"><option value="">Most relevant</option><option value="title">Alphabetical</option><option value="new">Newest</option><option value="old">Oldest</option><option value="author">Author (loaded results)</option></select>
+<button type="reset">Clear filters</button></form>
+<p id="status" role="status"></p><div id="results" class="grid"></div><button id="more" hidden>Load more</button></section>
+<section id="mine"><h2>My books</h2><div id="tabs" class="chips"></div><div id="shelfList" class="grid"></div></section>
+<section id="open"><h2>Open access library</h2><p>Terms differ by item, so check each source.</p><div id="openList" class="links"></div></section>
+<section id="research"><h2>Research discovery</h2><form id="paper"><input name="t" required placeholder="Paper or topic" aria-label="Research topic"><select name="s" aria-label="Source"></select><button class="gold">Search source</button></form><div id="resList" class="links"></div></section>
+<section id="about"><h2>About the library</h2><p>BerV2proto Library System is a discovery catalog. Book records and covers come from Open Library, with extra details from Google Books. It hosts no books, and a listing does not mean the full text is available.</p></section>
+</main>
+<footer><p><b>BerV2proto Library System</b>, Knowledge Beyond Boundaries. © 2026</p>
+<p><a href="#explore">Browse collections</a> · <a href="#open">Open access</a> · <a href="#research">Research platforms</a></p>
+<p><b>Privacy:</b> bookmarks stay in this browser; no account or login is required; bookmarks and reading progress stay in this browser. Searches go to Open Library and Google Books; fonts load from Google.</p>
+<p><b>Terms:</b> follow each source’s access terms. <b>Contact:</b> add your library’s contact details here.</p><p>Created by <a href="https://github.com/BerEalIzan" target="_blank" rel="noopener noreferrer">BerEalIzan</a></p></footer>
+<button id="top" aria-label="Back to top">↑</button>
+<dialog id="detail" aria-label="Book details"></dialog>
+<script src="js/app.js"></script><script src="js/shelf.js"></script></body></html>

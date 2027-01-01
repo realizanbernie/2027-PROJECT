@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  OWNER
+  ADMIN
+  LIBRARIAN
+  MEMBER
+}
+enum CopyStatus {
+  AVAILABLE
+  BORROWED
+  MAINTENANCE
+}
+enum LoanStatus {
+  REQUESTED
+  ACTIVE
+  REJECTED
+  RETURNED
+}
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  hash      String
+  role      Role      @default(MEMBER)
+  suspended Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  sessions  Session[]
+  loans     Loan[]
+}
+model Session {
+  id        String   @id
+  userId    Int
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model Book {
+  id       Int     @id @default(autoincrement())
+  title    String
+  author   String
+  isbn     String? @unique
+  category String
+  copies   Copy[]
+  loans    Loan[]
+  @@index([category])
+}
+model Copy {
+  id     Int        @id @default(autoincrement())
+  code   String     @unique
+  bookId Int
+  status CopyStatus @default(AVAILABLE)
+  book   Book       @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  loans  Loan[]
+}
+model Loan {
+  id        Int        @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  copyId    Int?
+  status    LoanStatus @default(REQUESTED)
+  createdAt DateTime   @default(now())
+  dueAt     DateTime?
+  returnedAt DateTime?
+  user      User       @relation(fields: [userId], references: [id])
+  book      Book       @relation(fields: [bookId], references: [id])
+  copy      Copy?      @relation(fields: [copyId], references: [id])
+  @@index([userId, status])
+}
